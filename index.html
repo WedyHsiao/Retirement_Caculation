@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retirement Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="planner">
+        <div class="planner__header">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">Retirement Planner</p>
+            <h1 data-i18n="headline">Build a retirement plan that could make survival possible.</h1>
+          </div>
+          <div class="header-actions">
+            <button class="export-button" type="button" id="exportBtn" data-i18n="exportReport">Export report</button>
+            <div class="language-toggle" role="group" aria-label="Language">
+              <button class="language-toggle__option active" type="button" data-lang="en">EN</button>
+              <button class="language-toggle__option" type="button" data-lang="zh">繁中</button>
+            </div>
+            <div class="status-pill" id="statusPill">On track</div>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <form class="panel inputs" id="planForm">
+            <div class="section-title">
+              <span data-i18n="profile">Profile</span>
+              <button class="icon-button" type="button" id="resetBtn" aria-label="Reset values" title="Reset values">
+                <span aria-hidden="true">R</span>
+              </button>
+            </div>
+
+            <label>
+              <span data-i18n="currentAge">Current age</span>
+              <input type="number" min="18" max="85" id="currentAge" value="35" />
+            </label>
+
+            <label>
+              <span data-i18n="retirementAge">Retirement age</span>
+              <input type="number" min="40" max="90" id="retirementAge" value="65" />
+            </label>
+
+            <label>
+              <span data-i18n="lifeExpectancy">Life expectancy</span>
+              <input type="number" min="60" max="110" id="lifeExpectancy" value="92" />
+            </label>
+
+            <p class="validation-note" id="ageNotice" aria-live="polite"></p>
+
+            <div class="section-title compact">
+              <span data-i18n="moneyToday">Money Today</span>
+            </div>
+
+            <label>
+              <span data-i18n="currentSavings">Current savings</span>
+              <input type="number" min="0" step="1000" id="currentSavings" value="850000" />
+            </label>
+
+            <label>
+              <span data-i18n="monthlySalary">Monthly salary before retirement</span>
+              <input type="number" min="0" step="1000" id="monthlySalary" value="85000" />
+            </label>
+
+            <label>
+              <span data-i18n="monthlyContribution">Monthly contribution</span>
+              <input type="number" min="0" step="1000" id="monthlyContribution" value="30000" />
+            </label>
+
+            <label>
+              <span data-i18n="returnBefore">Annual return before retirement</span>
+              <input type="number" min="0" max="20" step="0.1" id="returnBefore" value="6.5" />
+            </label>
+
+            <label>
+              <span data-i18n="returnAfter">Annual return in retirement</span>
+              <input type="number" min="0" max="20" step="0.1" id="returnAfter" value="4.0" />
+            </label>
+
+            <div class="section-title compact">
+              <span data-i18n="retirementIncome">Retirement Income</span>
+            </div>
+
+            <label>
+              <span data-i18n="monthlyPension">Monthly pension / Social Security</span>
+              <input type="number" min="0" step="1000" id="monthlyPension" value="30000" />
+            </label>
+
+            <label>
+              <span data-i18n="inflation">Inflation</span>
+              <input type="number" min="0" max="12" step="0.1" id="inflation" value="2.5" />
+            </label>
+
+            <div class="section-title compact">
+              <span data-i18n="monthlyExpenses">Monthly Fixed Expenses</span>
+            </div>
+
+            <label>
+              <span data-i18n="livingExpense">Living expenses</span>
+              <input type="number" min="0" step="1000" id="livingExpense" value="45000" />
+            </label>
+
+            <label>
+              <span data-i18n="entertainmentExpense">Entertainment</span>
+              <input type="number" min="0" step="1000" id="entertainmentExpense" value="12000" />
+            </label>
+
+            <label>
+              <span data-i18n="utilitiesExpense">Utilities, gas, internet</span>
+              <input type="number" min="0" step="1000" id="utilitiesExpense" value="8000" />
+            </label>
+
+            <div class="section-title compact">
+              <span data-i18n="mortgagePlan">Mortgage</span>
+            </div>
+
+            <label>
+              <span data-i18n="mortgageMonthlyPayment">Monthly mortgage payment</span>
+              <input type="number" min="0" step="1000" id="mortgageMonthlyPayment" value="35000" />
+            </label>
+
+            <label>
+              <span data-i18n="mortgageYearsRemaining">Mortgage years remaining</span>
+              <input type="number" min="0" max="40" step="1" id="mortgageYearsRemaining" value="30" />
+            </label>
+
+            <div class="section-title compact">
+              <span data-i18n="annualExpenses">Annual Fixed Expenses</span>
+            </div>
+
+            <label>
+              <span data-i18n="preRetirementTax">Annual tax before retirement</span>
+              <input type="number" min="0" step="1000" id="preRetirementTax" value="120000" />
+            </label>
+
+            <label>
+              <span data-i18n="landTax">Land value tax</span>
+              <input type="number" min="0" step="1000" id="landTax" value="12000" />
+            </label>
+
+            <label>
+              <span data-i18n="houseTax">House tax</span>
+              <input type="number" min="0" step="1000" id="houseTax" value="18000" />
+            </label>
+
+            <label>
+              <span data-i18n="carInsurance">Car insurance</span>
+              <input type="number" min="0" step="1000" id="carInsurance" value="22000" />
+            </label>
+
+            <label>
+              <span data-i18n="fuelTax">Fuel tax</span>
+              <input type="number" min="0" step="1000" id="fuelTax" value="7200" />
+            </label>
+
+            <label>
+              <span data-i18n="licenseTax">License tax</span>
+              <input type="number" min="0" step="1000" id="licenseTax" value="11230" />
+            </label>
+
+            <div class="section-title compact">
+              <span data-i18n="travelPlan">Travel Plan</span>
+            </div>
+
+            <label>
+              <span data-i18n="asiaTripStyle">Asia trip style</span>
+              <select id="asiaTripStyle">
+                <option value="minimal" data-i18n="asiaMinimalTrip">Minimal - NT$30,000</option>
+                <option value="moderate" data-i18n="asiaModerateTrip" selected>Moderate - NT$70,000</option>
+                <option value="luxury" data-i18n="asiaLuxuryTrip">Luxury - NT$150,000</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="longHaulTripStyle">Europe / Americas trip style</span>
+              <select id="longHaulTripStyle">
+                <option value="minimal" data-i18n="longHaulMinimalTrip">Minimal - NT$90,000</option>
+                <option value="moderate" data-i18n="longHaulModerateTrip" selected>Moderate - NT$180,000</option>
+                <option value="luxury" data-i18n="longHaulLuxuryTrip">Luxury - NT$350,000</option>
+              </select>
+            </label>
+          </form>
+
+          <section class="panel results">
+            <div class="metrics">
+              <article>
+                <span data-i18n="projectedAtRetirement">Projected at retirement</span>
+                <strong id="retirementBalance">$0</strong>
+              </article>
+              <article>
+                <span data-i18n="estimatedNeed">Estimated need</span>
+                <strong id="estimatedNeed">$0</strong>
+              </article>
+              <article>
+                <span data-i18n="surplusGap">Surplus / gap</span>
+                <strong id="surplusGap">$0</strong>
+              </article>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="balanceChart" width="960" height="380" aria-label="Retirement balance projection chart"></canvas>
+            </div>
+
+            <div class="insights">
+              <article>
+                <span class="insight-label" data-i18n="monthlyTarget">Monthly target</span>
+                <strong id="targetContribution">$0</strong>
+                <p data-i18n="monthlyTargetCopy">Estimated monthly saving needed from now until retirement.</p>
+              </article>
+              <article>
+                <span class="insight-label" data-i18n="firstYearWithdrawal">First-year withdrawal</span>
+                <strong id="firstWithdrawal">$0</strong>
+                <p data-i18n="firstYearWithdrawalCopy">Amount your portfolio may need to cover after pension income.</p>
+              </article>
+              <article>
+                <span class="insight-label" data-i18n="firstYearExpense">First-year expenses</span>
+                <strong id="firstYearExpense">$0</strong>
+                <p data-i18n="firstYearExpenseCopy">Monthly costs, annual bills, and two planned trips.</p>
+              </article>
+              <article>
+                <span class="insight-label" data-i18n="preRetirementCashflow">Pre-retirement cash flow</span>
+                <strong id="preRetirementCashflow">$0</strong>
+                <p data-i18n="preRetirementCashflowCopy">Annual salary after taxes, expenses, trips, and planned investing.</p>
+              </article>
+              <article>
+                <span class="insight-label" data-i18n="planConfidence">Plan confidence</span>
+                <strong id="confidenceScore">0%</strong>
+                <p data-i18n="planConfidenceCopy">Simple score comparing projected assets against modeled need.</p>
+              </article>
+            </div>
+
+            <div class="conclusion">
+              <span data-i18n="conclusionLabel">Conclusion</span>
+              <strong id="conclusionAmount">$0</strong>
+              <p id="conclusionText">To complete this retirement plan, save or invest this amount every month before retirement.</p>
+            </div>
+
+            <section class="calculation-panel">
+              <div class="calculation-panel__header">
+                <span data-i18n="calculationProcess">Calculation method and process</span>
+              </div>
+              <div class="calculation-table-wrap">
+                <table class="calculation-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="calculationItem">Item</th>
+                      <th data-i18n="calculationFormula">Formula</th>
+                      <th data-i18n="calculationResult">Current result</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calculationRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
